@@ -1,0 +1,73 @@
+table 'Günlük Doluluk'
+	lineageTag: 4dba7e4c-a918-40c6-b247-29123b0624a6
+
+	column Tarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 25f7f776-8381-49b9-aebe-e5be47970cc0
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BarajID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a6682449-a75f-4188-8a06-2f96f20914d0
+		summarizeBy: none
+		sourceColumn: BarajID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DolulukOrani
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bb61c5c9-49c6-4141-93d2-ae1b849bd596
+		summarizeBy: average
+		sourceColumn: DolulukOrani
+
+		annotation SummarizationSetBy = Automatic
+
+	column KapasiteM3
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 09d4cf4f-17ce-4a4e-877c-04e231080603
+		summarizeBy: sum
+		sourceColumn: KapasiteM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column SuHacmiM3
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: ac950379-86cc-46bf-93e2-682758e69649
+		summarizeBy: sum
+		sourceColumn: SuHacmiM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column Duzeltildi
+		dataType: boolean
+		lineageTag: 21afe6e6-0b98-4c11-89d1-485e18babffb
+		summarizeBy: none
+		sourceColumn: Duzeltildi
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Günlük Doluluk' = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_GunlukDoluluk"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

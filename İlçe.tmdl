@@ -1,0 +1,40 @@
+table İlçe
+	lineageTag: d802b031-dd23-49b1-8d28-bcca7620556c
+
+	column IlceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 727d8fbd-9969-41ca-a877-82484375225d
+		summarizeBy: none
+		sourceColumn: IlceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IlceAdi
+		dataType: string
+		lineageTag: 02c2c88d-2b5b-482f-bd25-491aef4c649b
+		summarizeBy: none
+		sourceColumn: IlceAdi
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yaka
+		dataType: string
+		lineageTag: bb661f4d-ba43-47cc-904e-4042434f1483
+		summarizeBy: none
+		sourceColumn: Yaka
+
+		annotation SummarizationSetBy = Automatic
+
+	partition İlçe = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_Ilce"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

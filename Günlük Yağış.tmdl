@@ -1,0 +1,45 @@
+table 'Günlük Yağış'
+	lineageTag: 6965032f-62a5-4779-ba14-7e7632ee83a4
+
+	column Tarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: 32d410a8-90f1-4c11-8496-f04d8c1b0ec8
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BarajID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9244461c-2fa4-4026-8e95-b334f8f8e33f
+		summarizeBy: none
+		sourceColumn: BarajID
+
+		annotation SummarizationSetBy = Automatic
+
+	column YagisMm
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 103573e5-eb3d-4b46-a8c7-4e856660691d
+		summarizeBy: sum
+		sourceColumn: YagisMm
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Günlük Yağış' = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_GunlukYagis"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

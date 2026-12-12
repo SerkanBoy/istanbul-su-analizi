@@ -1,0 +1,27 @@
+relationship 49ed28ca-eb22-4039-87c0-ba4b2fe84ce5
+	fromColumn: 'Günlük Doluluk'.BarajID
+	toColumn: Baraj.BarajID
+
+relationship aac157e0-1091-4bf6-8fef-e1e23b34a001
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Günlük Doluluk'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship e7be85d4-0a2b-4a29-afc5-822bd84a4185
+	fromColumn: 'Günlük Yağış'.BarajID
+	toColumn: Baraj.BarajID
+
+relationship 9efff8e0-28fc-4eb3-acef-6de23e26b990
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Günlük Yağış'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship 22b8f443-5652-468e-8684-048b47111577
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Verilen Su'.Tarih
+	toColumn: Tarih.Tarih
+
+relationship d7787bfc-9a63-45e3-89ba-22dea82f0e64
+	fromColumn: 'İlçe Tüketimi'.IlceID
+	toColumn: İlçe.IlceID
+

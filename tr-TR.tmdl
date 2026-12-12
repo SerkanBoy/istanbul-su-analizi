@@ -1,0 +1,53 @@
+cultureInfo tr-TR
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "baraj.barajadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Baraj",
+			          "ConceptualProperty": "BarajAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Baraj": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "i̇lçe.ilceadi": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "İlçe",
+			          "ConceptualProperty": "IlceAdi"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "İlçe": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

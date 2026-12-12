@@ -1,0 +1,10 @@
+expression SqlSunucu = "SERKANBOYHP\SQLEXPRESS" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: d52f16b4-abc0-4f66-a65f-7022d2f1f793
+
+	annotation PBI_ResultType = Text
+
+expression Veritabani = "IstanbulSuDB" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 7cb5f5d3-bc35-40a5-95d0-ec187b22a350
+
+	annotation PBI_ResultType = Text
+

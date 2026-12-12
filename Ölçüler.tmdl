@@ -1,0 +1,215 @@
+table Ölçüler
+	lineageTag: 40993be0-fe4a-490b-b519-499548b33707
+
+	measure 'Doluluk %' = DIVIDE ( SUM ( 'Günlük Doluluk'[SuHacmiM3] ), SUM ( 'Günlük Doluluk'[KapasiteM3] ) )
+		formatString: 0.0%
+		displayFolder: Doluluk
+		lineageTag: f37a75bb-9970-49f4-a8da-71382d8890a8
+
+	measure 'Son Veri Tarihi' = MAX ( 'Günlük Doluluk'[Tarih] )
+		formatString: dd.MM.yyyy
+		displayFolder: Doluluk
+		lineageTag: 3f16f693-821c-43c2-a381-d1c8cff8c474
+
+	measure 'Son Doluluk %' =
+			VAR _t = [Son Veri Tarihi]
+			RETURN
+			    CALCULATE ( [Doluluk %], 'Tarih'[Tarih] = _t )
+		formatString: 0.0%
+		displayFolder: Doluluk
+		lineageTag: dc4343f4-ee2f-430e-ac38-aafc1fb522f2
+
+	measure 'Son Su Hacmi (milyon m³)' =
+			VAR _t = [Son Veri Tarihi]
+			RETURN
+			    DIVIDE ( CALCULATE ( SUM ( 'Günlük Doluluk'[SuHacmiM3] ), 'Tarih'[Tarih] = _t ), 1000000 )
+		formatString: #,0.0
+		displayFolder: Doluluk
+		lineageTag: b85663b7-45f2-42b4-98e8-6a50ffdae6f7
+
+	measure 'Doluluk Değişimi (puan)' =
+			VAR _simdi = [Doluluk %]
+			VAR _onceki = CALCULATE ( [Doluluk %], SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _simdi ) && NOT ISBLANK ( _onceki ), _simdi - _onceki )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Doluluk
+		lineageTag: 13742716-49bb-4956-8405-19662cf5f7c6
+
+	measure 'Doluluk 30 Gün Ort.' = AVERAGEX ( DATESINPERIOD ( 'Tarih'[Tarih], MAX ( 'Tarih'[Tarih] ), -30, DAY ), [Doluluk %] )
+		formatString: 0.0%
+		displayFolder: Doluluk
+		lineageTag: a84223fb-6d52-42e5-b313-12fdbe0e06f0
+
+	measure 'Kritik Gün Sayısı' =
+			COUNTROWS (
+			    FILTER (
+			        VALUES ( 'Tarih'[Tarih] ),
+			        VAR _d = [Doluluk %]
+			        RETURN NOT ISBLANK ( _d ) && _d < 0.30
+			    )
+			)
+		formatString: #,0
+		displayFolder: Doluluk
+		lineageTag: a5a2d11b-1083-4a35-9f2f-a801e5df8a0c
+
+	measure 'Rezervin Yeteceği Gün' =
+			VAR _t = [Son Veri Tarihi]
+			VAR _hacim = CALCULATE ( SUM ( 'Günlük Doluluk'[SuHacmiM3] ), 'Tarih'[Tarih] = _t )
+			VAR _gunlukOrt = CALCULATE ( AVERAGE ( 'Verilen Su'[VerilenSuM3] ), DATESINPERIOD ( 'Tarih'[Tarih], _t, -30, DAY ) )
+			RETURN
+			    DIVIDE ( _hacim, _gunlukOrt )
+		formatString: #,0
+		displayFolder: Doluluk
+		lineageTag: e844f0c4-9c36-4f53-a4c1-890a26fb6b57
+
+	measure 'Doluluk Rengi' =
+			VAR _d = [Doluluk %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _d ), BLANK (),
+			        _d < 0.30, "#C0392B",
+			        _d < 0.50, "#E67E22",
+			        _d < 0.70, "#F1C40F",
+			        "#2E86C1"
+			    )
+		displayFolder: Doluluk
+		lineageTag: 742dc403-41c7-41a7-8545-00f0835a06f5
+
+	measure 'Isı Haritası Rengi' =
+			VAR _d = [Doluluk %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( _d ), BLANK (),
+			        _d < 0.30, "#F1948A",
+			        _d < 0.50, "#F8C471",
+			        _d < 0.70, "#F7DC6F",
+			        _d < 0.85, "#AED6F1",
+			        "#5DADE2"
+			    )
+		displayFolder: Doluluk
+		lineageTag: 945c6ad9-9e5a-4b11-b306-324f5b5b631e
+
+	measure 'Yağış (mm)' = AVERAGEX ( VALUES ( Baraj[BarajID] ), CALCULATE ( SUM ( 'Günlük Yağış'[YagisMm] ) ) )
+		formatString: #,0.0
+		displayFolder: Yağış
+		lineageTag: 00e18f30-098c-42e5-a73a-877d73b8dcb5
+
+	measure 'Verilen Su (milyon m³)' = DIVIDE ( SUM ( 'Verilen Su'[VerilenSuM3] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: Verilen Su
+		lineageTag: c1ea20d9-9321-46c7-ad9b-af401a6bc030
+
+	measure 'Günlük Ort. Verilen Su (m³)' = AVERAGE ( 'Verilen Su'[VerilenSuM3] )
+		formatString: #,0
+		displayFolder: Verilen Su
+		lineageTag: 228ab8fb-29b4-4f36-b56b-48f9d6606e89
+
+	measure 'Verilen Su Değişimi %' =
+			VAR _simdi = SUM ( 'Verilen Su'[VerilenSuM3] )
+			VAR _onceki = CALCULATE ( SUM ( 'Verilen Su'[VerilenSuM3] ), SAMEPERIODLASTYEAR ( 'Tarih'[Tarih] ) )
+			RETURN
+			    DIVIDE ( _simdi - _onceki, _onceki )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Verilen Su
+		lineageTag: 105cb578-2a13-4e6c-8662-847ce6eb06f4
+
+	measure 'Tüketim (milyon m³)' = DIVIDE ( SUM ( 'İlçe Tüketimi'[TuketimM3] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: İlçe
+		lineageTag: de8102fc-e89e-49e6-b86b-6e1d5496ff3c
+
+	measure 'Tüketim Payı %' = DIVIDE ( SUM ( 'İlçe Tüketimi'[TuketimM3] ), CALCULATE ( SUM ( 'İlçe Tüketimi'[TuketimM3] ), ALL ( 'İlçe' ) ) )
+		formatString: 0.0%
+		displayFolder: İlçe
+		lineageTag: 357af691-a0f2-4359-af26-22cd8647e969
+
+	measure 'Tüketim 2015' = CALCULATE ( SUM ( 'İlçe Tüketimi'[TuketimM3] ), 'İlçe Tüketimi'[Yil] = 2015 )
+		formatString: #,0
+		displayFolder: İlçe
+		lineageTag: 7f3b3921-9f8d-4716-9924-d456845e70c4
+
+	measure 'Tüketim 2023' = CALCULATE ( SUM ( 'İlçe Tüketimi'[TuketimM3] ), 'İlçe Tüketimi'[Yil] = 2023 )
+		formatString: #,0
+		displayFolder: İlçe
+		lineageTag: 0a42c2fd-446d-41a5-88d9-9e2c2e4660b8
+
+	measure 'Büyüme 2015-2023 %' = DIVIDE ( [Tüketim 2023] - [Tüketim 2015], [Tüketim 2015] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: İlçe
+		lineageTag: 1f45d3cb-1cad-4077-acee-6676c2265c40
+
+	measure 'Yıllık Bileşik Büyüme %' = IF ( [Tüketim 2015] > 0, POWER ( DIVIDE ( [Tüketim 2023], [Tüketim 2015] ), 1 / 8 ) - 1 )
+		formatString: 0.0%
+		displayFolder: İlçe
+		lineageTag: 9b8bb7f1-4d65-4e69-9f7b-b80f0319e763
+
+	measure 'Şehre Verilen (milyon m³)' = DIVIDE ( SUM ( 'Su Dengesi'[VerilenSuM3] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: Su Dengesi
+		lineageTag: 5c203210-f5a2-4e79-97d1-00457a4318c3
+
+	measure 'Tahakkuk Eden (milyon m³)' = DIVIDE ( SUM ( 'Su Dengesi'[TuketilenSuM3] ), 1000000 )
+		formatString: #,0.0
+		displayFolder: Su Dengesi
+		lineageTag: e496efd5-5e50-41cc-85ae-798006059b14
+
+	measure 'Fark %' = DIVIDE ( SUM ( 'Su Dengesi'[FarkM3] ), SUM ( 'Su Dengesi'[VerilenSuM3] ) )
+		formatString: 0.0%
+		displayFolder: Su Dengesi
+		lineageTag: 27bfd750-3dbd-4069-ad64-a92b7f2e8ebf
+
+	measure 'Yıllık Yağış (mm)' =
+			VAR _yil = MAX ( 'Tarih'[Yil] )
+			VAR _sonVeri = CALCULATE ( MAX ( 'Günlük Yağış'[Tarih] ), ALL ( 'Tarih' ) )
+			RETURN
+			    IF ( _sonVeri < DATE ( _yil, 12, 31 ), BLANK (), [Yağış (mm)] )
+		formatString: #,0.0
+		displayFolder: Yağış
+		lineageTag: 2ea89796-be18-43e2-9953-a918f104f0da
+
+	measure 'Şehre Verilen 2023 (milyon m³)' = CALCULATE ( [Şehre Verilen (milyon m³)], 'Su Dengesi'[Yil] = 2023 )
+		formatString: #,0.0
+		displayFolder: Su Dengesi
+		lineageTag: 7aa5d18d-4080-4f87-9d05-6b3c1776d559
+
+	measure 'Fark % 2023' = CALCULATE ( [Fark %], 'Su Dengesi'[Yil] = 2023 )
+		formatString: 0.0%
+		displayFolder: Su Dengesi
+		lineageTag: 76fdfc33-5b6b-43e7-b4b6-09cd630b83dd
+
+	measure 'Tüketim 2023 (milyon m³)' = DIVIDE ( [Tüketim 2023], 1000000 )
+		formatString: #,0.0
+		displayFolder: İlçe
+		lineageTag: e3366548-cd36-48f7-8371-b9e73f1d9d71
+
+	measure 'Tüketim Payı 2023 %' = DIVIDE ( [Tüketim 2023], CALCULATE ( [Tüketim 2023], ALL ( 'İlçe' ) ) )
+		formatString: 0.0%
+		displayFolder: İlçe
+		lineageTag: f1c09bd0-1236-4970-a544-259be767f261
+
+	measure 'En Çok Tüketen İlçe (2023)' = MAXX ( TOPN ( 1, VALUES ( 'İlçe'[IlceAdi] ), [Tüketim 2023], DESC ), 'İlçe'[IlceAdi] )
+		displayFolder: İlçe
+		lineageTag: 4ebed85f-4079-4b25-8b61-c87206994400
+
+	measure 'En Hızlı Büyüyen İlçe' = MAXX ( TOPN ( 1, VALUES ( 'İlçe'[IlceAdi] ), [Yıllık Bileşik Büyüme %], DESC ), 'İlçe'[IlceAdi] )
+		displayFolder: İlçe
+		lineageTag: dfdf15db-953c-4941-bcbf-5fa3b3545d2a
+
+	column Gizli
+		dataType: string
+		isHidden
+		lineageTag: 61cff0a5-367f-4dea-8640-c018c61854d7
+		summarizeBy: none
+		sourceColumn: Gizli
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Ölçüler = m
+		mode: import
+		source = #table(type table [Gizli = text], {})
+
+	annotation PBI_ResultType = Table
+

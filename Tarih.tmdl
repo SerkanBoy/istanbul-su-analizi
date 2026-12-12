@@ -1,0 +1,155 @@
+table Tarih
+	lineageTag: be838824-69fb-4f63-9853-b36d2105491d
+	dataCategory: Time
+
+	column Tarih
+		dataType: dateTime
+		isKey
+		formatString: dd.MM.yyyy
+		lineageTag: 1b838103-808d-4a70-b2df-ddaf03df7904
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Yil
+		dataType: int64
+		formatString: 0
+		lineageTag: cdd60e64-066a-496c-a6ca-a15264e03b06
+		summarizeBy: none
+		sourceColumn: Yil
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ceyrek
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d0649b-e0da-43bf-b274-c9e2593bd888
+		summarizeBy: none
+		sourceColumn: Ceyrek
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ay
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ba3f6de-0273-4f5b-b787-516e84b1a079
+		summarizeBy: none
+		sourceColumn: Ay
+
+		annotation SummarizationSetBy = Automatic
+
+	column AyAdi
+		dataType: string
+		lineageTag: 22f49039-b7c0-4d6c-b0fe-17823dcd8a5f
+		summarizeBy: none
+		sourceColumn: AyAdi
+		sortByColumn: Ay
+
+		annotation SummarizationSetBy = Automatic
+
+	column AyKisa
+		dataType: string
+		lineageTag: 1025080c-3521-47d7-88e4-959af68c0c6e
+		summarizeBy: none
+		sourceColumn: AyKisa
+		sortByColumn: Ay
+
+		annotation SummarizationSetBy = Automatic
+
+	column YilAy
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 36d9d8ce-11b9-4dd6-8210-24f04f98d0a4
+		summarizeBy: none
+		sourceColumn: YilAy
+
+		annotation SummarizationSetBy = Automatic
+
+	column YilAyEtiket
+		dataType: string
+		lineageTag: 89bab9e6-dfac-4e9a-b79a-f50c9ec4e04b
+		summarizeBy: none
+		sourceColumn: YilAyEtiket
+		sortByColumn: YilAy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gun
+		dataType: int64
+		formatString: 0
+		lineageTag: b22b91d2-e3c0-4936-96e5-d6fc38e99fd8
+		summarizeBy: none
+		sourceColumn: Gun
+
+		annotation SummarizationSetBy = Automatic
+
+	column HaftaninGunu
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc9f9be9-d713-471c-90f3-8e7a2c4e343e
+		summarizeBy: none
+		sourceColumn: HaftaninGunu
+
+		annotation SummarizationSetBy = Automatic
+
+	column GunAdi
+		dataType: string
+		lineageTag: dd8df2ff-0ad5-4792-9cd7-94b3e306210f
+		summarizeBy: none
+		sourceColumn: GunAdi
+		sortByColumn: HaftaninGunu
+
+		annotation SummarizationSetBy = Automatic
+
+	column HaftaSonu
+		dataType: boolean
+		lineageTag: eb871420-c1a4-45a9-9b4e-48bc133bdccf
+		summarizeBy: none
+		sourceColumn: HaftaSonu
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mevsim
+		dataType: string
+		lineageTag: 09323609-6507-45a1-9131-6827942f5043
+		summarizeBy: none
+		sourceColumn: Mevsim
+		sortByColumn: MevsimSira
+
+		annotation SummarizationSetBy = Automatic
+
+	column MevsimSira
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e858afd7-3a83-4824-9120-4f8f3f3e9e2b
+		summarizeBy: none
+		sourceColumn: MevsimSira
+
+		annotation SummarizationSetBy = Automatic
+
+	column HidrolojikYil
+		dataType: int64
+		formatString: 0
+		lineageTag: d72c7c96-8077-4462-b955-faf87ddd1711
+		summarizeBy: none
+		sourceColumn: HidrolojikYil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tarih = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_Tarih"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

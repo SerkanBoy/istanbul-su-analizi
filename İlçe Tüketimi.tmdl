@@ -1,0 +1,52 @@
+table 'İlçe Tüketimi'
+	lineageTag: 1a7763c0-f506-4544-a234-a16b456cfe9b
+
+	column Yil
+		dataType: int64
+		formatString: 0
+		lineageTag: 50e296a0-5865-4f82-8ea5-b644c5a5b351
+		summarizeBy: none
+		sourceColumn: Yil
+
+		annotation SummarizationSetBy = Automatic
+
+	column IlceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f62612d8-810d-45ec-b85c-481874f85bce
+		summarizeBy: none
+		sourceColumn: IlceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TuketimM3
+		dataType: int64
+		formatString: #,0
+		lineageTag: 05985d39-cd08-46bf-81a5-210ffd51d4c0
+		summarizeBy: sum
+		sourceColumn: TuketimM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column OncekiYilM3
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b86628bb-8c9f-4a7e-ac35-fccb9440bede
+		summarizeBy: sum
+		sourceColumn: OncekiYilM3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'İlçe Tüketimi' = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_IlceYillikTuketim"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

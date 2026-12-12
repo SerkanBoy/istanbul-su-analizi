@@ -1,0 +1,70 @@
+table Baraj
+	lineageTag: 863fe2ec-0e81-42ad-9117-38dab8b96e39
+
+	column BarajID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e0f35135-a2ab-4687-b3af-b67999911016
+		summarizeBy: none
+		sourceColumn: BarajID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BarajAdi
+		dataType: string
+		lineageTag: d64fc205-3990-4b44-abe6-8f490c558205
+		summarizeBy: none
+		sourceColumn: BarajAdi
+		sortByColumn: SiraNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Yaka
+		dataType: string
+		lineageTag: 65e2c109-d7fb-4767-a086-26946a5a8852
+		summarizeBy: none
+		sourceColumn: Yaka
+
+		annotation SummarizationSetBy = Automatic
+
+	column KapasiteMilyonM3
+		dataType: double
+		formatString: #,0.000
+		lineageTag: 0d6f4195-eabc-4e31-86f7-191d34e962b3
+		summarizeBy: sum
+		sourceColumn: KapasiteMilyonM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column KapasiteM3
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 4ee0bc11-362b-4a86-8948-9408108948f8
+		summarizeBy: sum
+		sourceColumn: KapasiteM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiraNo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 46c5dc44-8410-478b-a5cc-3f7228d76d44
+		summarizeBy: none
+		sourceColumn: SiraNo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Baraj = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_Baraj"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

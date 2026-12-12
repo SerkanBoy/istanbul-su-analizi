@@ -1,0 +1,166 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6fd21276246a8bdb2228",
+  "position": {
+    "x": 650,
+    "y": 460,
+    "z": 13,
+    "height": 252,
+    "width": 610,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "İlçe"
+                    }
+                  },
+                  "Property": "IlceAdi"
+                }
+              },
+              "queryRef": "İlçe.IlceAdi",
+              "nativeQueryRef": "IlceAdi",
+              "displayName": "İlçe"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Tüketim 2023 (milyon m³)"
+                }
+              },
+              "queryRef": "Ölçüler.Tüketim 2023 (milyon m³)",
+              "nativeQueryRef": "Tüketim 2023 (milyon m³)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Tüketim Payı 2023 %"
+                }
+              },
+              "queryRef": "Ölçüler.Tüketim Payı 2023 %",
+              "nativeQueryRef": "Tüketim Payı 2023 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Büyüme 2015-2023 %"
+                }
+              },
+              "queryRef": "Ölçüler.Büyüme 2015-2023 %",
+              "nativeQueryRef": "Büyüme 2015-2023 %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ölçüler"
+                    }
+                  },
+                  "Property": "Yıllık Bileşik Büyüme %"
+                }
+              },
+              "queryRef": "Ölçüler.Yıllık Bileşik Büyüme %",
+              "nativeQueryRef": "Yıllık Bileşik Büyüme %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Ölçüler"
+                  }
+                },
+                "Property": "Yıllık Bileşik Büyüme %"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'İlçe Tüketim Özeti'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D5D8DC'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

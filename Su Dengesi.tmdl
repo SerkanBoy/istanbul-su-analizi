@@ -1,0 +1,68 @@
+table 'Su Dengesi'
+	lineageTag: ceadb2a1-a28f-4f9b-b76a-c2705752864c
+
+	column Yil
+		dataType: int64
+		formatString: 0
+		lineageTag: 87a833e7-01e2-442e-b32c-4b27ee33268d
+		summarizeBy: none
+		sourceColumn: Yil
+
+		annotation SummarizationSetBy = Automatic
+
+	column VerilenSuM3
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9e8ca7d1-3f71-46c4-bbf5-2f23ead8bdcd
+		summarizeBy: sum
+		sourceColumn: VerilenSuM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column TuketilenSuM3
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8db2cbec-94f7-4a61-8e03-4b8c3317fd34
+		summarizeBy: sum
+		sourceColumn: TuketilenSuM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column FarkM3
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0d5abf8-3c90-4519-9402-357879bd51c1
+		summarizeBy: sum
+		sourceColumn: FarkM3
+
+		annotation SummarizationSetBy = Automatic
+
+	column TuketimOrani
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 65a5a1ff-6f3e-4f12-bf96-1725a2137d39
+		summarizeBy: none
+		sourceColumn: TuketimOrani
+
+		annotation SummarizationSetBy = Automatic
+
+	column FarkOrani
+		dataType: double
+		formatString: 0.0%
+		lineageTag: dc40f242-9188-416c-a885-51a4486bfe13
+		summarizeBy: none
+		sourceColumn: FarkOrani
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Su Dengesi' = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_YillikSuDengesi"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

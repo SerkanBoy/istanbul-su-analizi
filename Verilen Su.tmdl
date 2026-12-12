@@ -1,0 +1,35 @@
+table 'Verilen Su'
+	lineageTag: c958f2e2-c8a6-4388-9b4b-9a1fb38fc199
+
+	column Tarih
+		dataType: dateTime
+		isHidden
+		formatString: dd.MM.yyyy
+		lineageTag: f6237a6b-0e8c-44a8-8d24-d6d0aee47e7c
+		summarizeBy: none
+		sourceColumn: Tarih
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VerilenSuM3
+		dataType: int64
+		formatString: #,0
+		lineageTag: be12afb3-53be-48a6-a275-b8b71a5b5601
+		summarizeBy: sum
+		sourceColumn: VerilenSuM3
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Verilen Su' = m
+		mode: import
+		source =
+				let
+				    Kaynak = Sql.Database(SqlSunucu, Veritabani),
+				    Veri = Kaynak{[Schema = "rpt", Item = "vw_GunlukVerilenSu"]}[Data]
+				in
+				    Veri
+
+	annotation PBI_ResultType = Table
+

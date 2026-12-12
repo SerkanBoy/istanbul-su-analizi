@@ -1,0 +1,26 @@
+model Model
+	culture: tr-TR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: tr-TR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["SqlSunucu","Veritabani","Baraj","İlçe","Tarih","Günlük Doluluk","Günlük Yağış","Verilen Su","İlçe Tüketimi","Su Dengesi","Ölçüler"]
+
+ref table Baraj
+ref table İlçe
+ref table Tarih
+ref table 'Günlük Doluluk'
+ref table 'Günlük Yağış'
+ref table 'Verilen Su'
+ref table 'İlçe Tüketimi'
+ref table 'Su Dengesi'
+ref table Ölçüler
+
+ref cultureInfo tr-TR
+
